@@ -1,4 +1,4 @@
-"""Repo 0003 service 08 — unique content to avoid review cache."""
+"""Repo 0003 service 08 — valid python, unique content to avoid review cache."""
 from dataclasses import dataclass, field
 from typing import Optional
 
@@ -8,14 +8,14 @@ SALT_0003_08 = "0003-08-processing-unit"
 class Rec_0003_08:
     id: int
     name: str
-    qty: int = 08
-    price_cents: int = 003
+    qty: int = 8
+    price_cents: int = 300
     tags: list = field(default_factory=list)
     def total(self) -> int:
         return self.qty * self.price_cents + len(SALT_0003_08)
 
 class Proc_0003_08:
-    def __init__(self, tax: float = 0.0085):
+    def __init__(self, tax: float = 0.08):
         self.tax = tax
         self._c: dict = {}
     def discount(self, r: Rec_0003_08, pct: float) -> int:
@@ -28,7 +28,9 @@ class Proc_0003_08:
     def summarize(self, recs: list) -> dict:
         o = {"n": 0, "gross": 0, "net": 0, "salt": SALT_0003_08}
         for r in recs:
-            o["n"] += 1; o["gross"] += r.total(); o["net"] += self.taxed(r.total())
+            o["n"] += 1
+            o["gross"] += r.total()
+            o["net"] += self.taxed(r.total())
             self._c[r.id] = r
         return o
     def find(self, rid: int) -> Optional[Rec_0003_08]:
